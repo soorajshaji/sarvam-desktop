@@ -1,0 +1,18 @@
+target/
+node_modules/
+dist/
+*.tsbuildinfo
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+src-tauri/gen/schemas/
+
+# Downloaded by scripts/fetch-studio.ps1 for the version in studio.version
+src-tauri/binaries/
+dist-linux/*
+!dist-linux/README.md
+
+# Written by scripts/link-local.ps1
+.cargo/config.toml
+.local-links

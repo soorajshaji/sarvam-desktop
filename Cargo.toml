@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = ["src-tauri"]
+
+[workspace.package]
+# The Desktop version. scripts/release.ps1 writes it into package.json and tauri.conf.json too.
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.88"
+repository = "https://github.com/soorajshaji/sarvam-desktop"
+
+[workspace.dependencies]
+# Studio and the SDK, pinned to release tags. Studio's version is also in studio.version and package.json;
+# change all of them with: ./scripts/upgrade-studio.ps1 0.2.0
+# Use the same sarvam-sdk tag as that Studio release (upgrade-studio checks there is only one).
+sarvam-studio-tauri = { git = "https://github.com/soorajshaji/sarvam-studio", tag = "v0.1.0" }
+sarvam-sdk = { git = "https://github.com/soorajshaji/sarvam-sdk", tag = "v0.1.0" }
+sarvam-agent-kit = { git = "https://github.com/soorajshaji/sarvam-sdk", tag = "v0.1.0" }
+sarvam-mock = { git = "https://github.com/soorajshaji/sarvam-sdk", tag = "v0.1.0" }
+
+reqwest = { version = "0.13", default-features = false, features = ["json", "stream", "rustls", "http2"] }
+futures = "0.3"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+tokio-util = "0.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+async-trait = "0.1"
+wiremock = "0.6"
+tempfile = "3"
