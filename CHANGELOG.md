@@ -13,3 +13,9 @@ First release as its own repository.
 - The API key's keychain entry is now `sarvam` / `api-key`. A key saved under `sarvam-desktop` is copied
   there on first start, so nobody has to enter it again.
 - `pnpm mock` and `pnpm dev:mock` install the mock server from sarvam-sdk.
+- The app identifier is now `io.github.soorajshaji.sarvamdesktop` (was `ai.sarvam.desktop`).
+
+### Upgrading
+- Windows sees this as a new app: install it, then uninstall the old "Sarvam Desktop" from Settings > Apps.
+  Chats, settings and the API key are kept (they live in `~/.sarvam` and the keychain). The sidebar,
+  Chat/Studio view, plan/edit mode and approval choice go back to their defaults once.
